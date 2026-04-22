@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuri | Desarrollo Web de Otra Órbita</title>
+    
+    <!-- Fuentes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Outfit:wght@300;500;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lordicon (Íconos animados) -->
+    <script src="https://cdn.lordicon.com/lordicon.js"></script>
+    
+    <!-- Configuración de Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class', 
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            cyan: '#00f0ff',
+                            purple: '#9d4edd',
+                            blue: '#2563eb',
+                            dark: '#03050a',
+                            panel: 'rgba(17, 24, 39, 0.7)',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'marquee': 'marquee 25s linear infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-[#03050a] text-slate-900 dark:text-slate-100 transition-colors duration-500 overflow-x-hidden relative">
+
+    <!-- Fondo Canvas (Estrellas Dinámicas) -->
+    <div class="fixed inset-0 z-[-1] bg-[radial-gradient(circle_at_center,_#ffffff_0%,_#f8fafc_100%)] dark:bg-[radial-gradient(circle_at_center,_#0b1121_0%,_#03050a_100%)] transition-colors duration-500">
+        <canvas id="stars-canvas" class="w-full h-full block opacity-70 dark:opacity-100"></canvas>
+    </div>
+
+    <!-- Navegación Glassmorphism -->
+    <header class="fixed top-3 md:top-5 w-full z-50 flex justify-center px-4 transition-all duration-300" id="header">
+        <div class="w-full max-w-5xl bg-white/90 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200 dark:border-white/10 rounded-full px-5 py-3 md:px-6 md:py-3 flex justify-between items-center shadow-lg dark:shadow-none">
+            <a href="#" class="flex items-center gap-2">
+                <span class="text-xl">✨</span>
+                <span class="font-heading font-extrabold text-2xl tracking-tighter text-brand-blue dark:text-brand-cyan">Nuri.</span>
+            </a>
+            
+            <nav id="navbar" class="hidden lg:flex absolute lg:relative top-[70px] lg:top-0 left-0 w-full lg:w-auto bg-white/95 dark:bg-slate-900/95 lg:bg-transparent lg:dark:bg-transparent backdrop-blur-xl lg:backdrop-blur-none rounded-2xl lg:rounded-none border border-slate-200 lg:border-none dark:border-white/10 lg:dark:border-none p-6 lg:p-0 shadow-2xl lg:shadow-none">
+                <ul class="flex flex-col lg:flex-row gap-6 lg:gap-8 items-center w-full">
+                    <li><a href="#inicio" class="text-sm uppercase tracking-widest font-semibold text-slate-600 dark:text-slate-400 hover:text-brand-blue dark:hover:text-white transition-colors">Base</a></li>
+                    <li><a href="#misiones" class="text-sm uppercase tracking-widest font-semibold text-slate-600 dark:text-slate-400 hover:text-brand-blue dark:hover:text-white transition-colors">Servicios</a></li>
+                    <li><a href="#proyectos" class="text-sm uppercase tracking-widest font-semibold text-slate-600 dark:text-slate-400 hover:text-brand-blue dark:hover:text-white transition-colors">Proyectos</a></li>
+                    <li><a href="#faq" class="text-sm uppercase tracking-widest font-semibold text-slate-600 dark:text-slate-400 hover:text-brand-blue dark:hover:text-white transition-colors">FAQ</a></li>
+                    <li><a href="#contacto" class="text-sm uppercase tracking-widest font-bold text-brand-blue dark:text-brand-cyan hover:text-blue-800 dark:hover:text-white transition-colors drop-shadow-[0_0_8px_rgba(0,240,255,0.8)] lg:hidden">Lanzamiento</a></li>
+                </ul>
+            </nav>
+
+            <div class="flex items-center gap-3 md:gap-4">
+                <a href="#contacto" class="hidden lg:inline-flex items-center justify-center px-5 py-2 rounded-full text-sm font-bold uppercase tracking-wider text-white bg-brand-blue dark:bg-transparent dark:text-brand-cyan dark:border dark:border-brand-cyan shadow-[0_0_15px_rgba(37,99,235,0.4)] dark:shadow-[0_0_15px_rgba(0,240,255,0.2)] hover:scale-105 transition-transform">Lanzamiento</a>
+                
+                <button id="theme-toggle" class="p-2 rounded-full border border-slate-300 dark:border-white/20 text-slate-600 dark:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors" aria-label="Cambiar modo">
+                    <span class="block dark:hidden">🌙</span>
+                    <span class="hidden dark:block">☀️</span>
+                </button>
+                
+                <button id="mobile-menu-btn" class="lg:hidden p-2 text-2xl text-slate-800 dark:text-white">
+                    ☰
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section id="inicio" class="pt-32 pb-16 md:pt-48 md:pb-24 px-4">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
+                <div class="text-center lg:text-left z-10">
+                    <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-slate-300 dark:border-white/10 bg-white/50 dark:bg-white/5 backdrop-blur-sm text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-6 md:mb-8 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Sistemas operativos en línea
+                    </div>
+                    <h1 class="font-heading text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-4 md:mb-6 text-slate-900 dark:text-white">
+                        Sitios web que orbitan el <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-blue to-brand-purple dark:from-brand-cyan dark:to-brand-purple drop-shadow-sm">éxito.</span>
+                    </h1>
+                    <p class="text-base md:text-xl text-slate-600 dark:text-slate-400 mb-8 md:mb-10 max-w-2xl mx-auto lg:mx-0">
+                        Diseñamos y desarrollamos experiencias web interactivas. Llevamos tu proyecto a la luna con la precisión tecnológica de una misión Artemis.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#contacto" class="inline-flex items-center justify-center px-8 py-3 md:py-4 rounded-md font-bold uppercase tracking-widest transition-all duration-300 bg-brand-blue text-white shadow-[0_0_20px_rgba(37,99,235,0.4)] hover:bg-blue-700 dark:bg-brand-cyan/10 dark:text-brand-cyan dark:border dark:border-brand-cyan dark:shadow-[0_0_20px_rgba(0,240,255,0.2)] dark:hover:bg-brand-cyan/20 hover:-translate-y-1">
+                            Iniciar Secuencia
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hidden lg:flex justify-center relative mt-10 lg:mt-0">
+                    <div class="animate-float z-10 relative">
+                        <img src="2.svg" alt="Astronauta" class="w-64 md:w-80 object-contain drop-shadow-[0_0_30px_rgba(37,99,235,0.3)] dark:drop-shadow-[0_0_30px_rgba(0,240,255,0.3)]">
+                    </div>
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 md:w-80 md:h-80 bg-brand-purple/20 dark:bg-brand-purple/40 blur-[60px] md:blur-[80px] rounded-full animate-pulse-slow"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CARRUSEL TECNOLOGÍAS -->
+        <div class="py-6 md:py-8 overflow-hidden relative border-y border-slate-200 dark:border-white/5 bg-white/30 dark:bg-white/5 backdrop-blur-sm">
+            <div class="absolute inset-y-0 left-0 w-20 md:w-32 bg-gradient-to-r from-slate-50 dark:from-[#03050a] to-transparent z-10"></div>
+            <div class="absolute inset-y-0 right-0 w-20 md:w-32 bg-gradient-to-l from-slate-50 dark:from-[#03050a] to-transparent z-10"></div>
+            
+            <div class="flex w-max animate-marquee">
+                <div class="flex items-center">
+                    <span class="mx-8 md:mx-12 text-lg md:text-xl font-bold uppercase tracking-widest text-slate-400 dark:text-slate-600">Figma</span>
+                    <span class="mx-8 md:mx-12 text-lg md:text-xl font-bold uppercase tracking-widest text-slate-400 dark:text-slate-600">HTML5 & CSS3</span>
+                    <span class="mx-8 md:mx-12 text-lg md:text-xl font-bold uppercase tracking-widest text-slate-400 dark:text-slate-600">JavaScript</span>
+                    <span class="mx-8 md:mx-12 text-lg md:text-xl font-bold uppercase tracking-widest text-slate-400 dark:text-slate-600">UX/UI</span>
+                    <span class="mx-8 md:mx-12 text-lg md:text-xl font-bold uppercase tracking-widest text-slate-400 dark:text-slate-600">Tailwind</span>
+                </div>
+                <div class="flex items-center">
+                    <span class="mx-8 md:mx-12 text-lg md:text-xl font-bold uppercase tracking-widest text-slate-400 dark:text-slate-600">Figma</span>
+                    <span class="mx-8 md:mx-12 text-lg md:text-xl font-bold uppercase tracking-widest text-slate-400 dark:text-slate-600">HTML5 & CSS3</span>
+                    <span class="mx-8 md:mx-12 text-lg md:text-xl font-bold uppercase tracking-widest text-slate-400 dark:text-slate-600">JavaScript</span>
+                    <span class="mx-8 md:mx-12 text-lg md:text-xl font-bold uppercase tracking-widest text-slate-400 dark:text-slate-600">UX/UI</span>
+                    <span class="mx-8 md:mx-12 text-lg md:text-xl font-bold uppercase tracking-widest text-slate-400 dark:text-slate-600">Tailwind</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="py-10 md:py-16 border-y border-brand-blue/20 dark:border-brand-cyan/20 bg-white/40 dark:bg-slate-900/30 backdrop-blur-md shadow-[0_0_30px_rgba(37,99,235,0.05)] dark:shadow-[0_0_30px_rgba(0,240,255,0.05)] relative z-10">
+            <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8 text-center">
+                <div class="p-4 md:p-6">
+                    <span class="block text-4xl md:text-5xl font-heading font-extrabold text-brand-blue dark:text-brand-cyan mb-1 md:mb-2 drop-shadow-sm dark:drop-shadow-[0_0_15px_rgba(0,240,255,0.4)]">99.9%</span>
+                    <span class="text-xs md:text-sm font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">Uptime Garantizado</span>
+                </div>
+                <div class="p-4 md:p-6">
+                    <span class="block text-4xl md:text-5xl font-heading font-extrabold text-brand-blue dark:text-brand-cyan mb-1 md:mb-2 drop-shadow-sm dark:drop-shadow-[0_0_15px_rgba(0,240,255,0.4)]">< 1s</span>
+                    <span class="text-xs md:text-sm font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">Velocidad de Carga</span>
+                </div>
+                <div class="p-4 md:p-6">
+                    <span class="block text-4xl md:text-5xl font-heading font-extrabold text-brand-blue dark:text-brand-cyan mb-1 md:mb-2 drop-shadow-sm dark:drop-shadow-[0_0_15px_rgba(0,240,255,0.4)]">360°</span>
+                    <span class="text-xs md:text-sm font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">Diseño Responsivo</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- MISIONES (Servicios con Lordicon) -->
+        <section id="misiones" class="py-20 md:py-32 px-4 relative z-10">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12 md:mb-16">
+                    <h2 class="font-heading text-3xl md:text-5xl font-extrabold mb-4 text-slate-900 dark:text-white">Nuestras <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-blue to-brand-purple dark:from-brand-cyan dark:to-brand-purple">Misiones</span></h2>
+                    <p class="text-base md:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Soluciones diseñadas para sobrevivir en el vacío del espacio y destacar entre la competencia.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                    <!-- Card 1 -->
+                    <article class="bg-white/80 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200 dark:border-white/10 rounded-2xl p-6 md:p-8 hover:-translate-y-2 hover:border-brand-blue/30 dark:hover:border-brand-cyan/30 transition-all duration-300 shadow-xl dark:shadow-none group relative overflow-hidden">
+                        <div class="absolute -top-10 -right-10 w-32 h-32 bg-brand-blue/10 dark:bg-brand-cyan/10 blur-3xl rounded-full group-hover:bg-brand-blue/20 dark:group-hover:bg-brand-cyan/20 transition-colors"></div>
+                        <div class="mb-4 md:mb-6">
+                            <lord-icon src="https://cdn.lordicon.com/hursldrn.json" trigger="hover" colors="primary:#00f0ff,secondary:#9d4edd" style="width:70px;height:70px" class="lord-icon-dynamic"></lord-icon>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-heading font-bold text-slate-900 dark:text-white mb-3 md:mb-4">Landing Pages Express</h3>
+                        <p class="text-sm md:text-base text-slate-600 dark:text-slate-400">Estructuras aerodinámicas de alta conversión. Ideales para captar leads a la velocidad de la luz.</p>
+                    </article>
+                    
+                    <!-- Card 2 -->
+                    <article class="bg-white/80 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200 dark:border-white/10 rounded-2xl p-6 md:p-8 hover:-translate-y-2 hover:border-brand-purple/30 dark:hover:border-brand-purple/50 transition-all duration-300 shadow-xl dark:shadow-none group relative overflow-hidden">
+                        <div class="absolute -top-10 -right-10 w-32 h-32 bg-brand-purple/10 dark:bg-brand-purple/20 blur-3xl rounded-full group-hover:bg-brand-purple/30 transition-colors"></div>
+                        <div class="mb-4 md:mb-6">
+                            <lord-icon src="https://cdn.lordicon.com/qwdnzxrw.json" trigger="hover" colors="primary:#00f0ff,secondary:#9d4edd" style="width:70px;height:70px" class="lord-icon-dynamic"></lord-icon>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-heading font-bold text-slate-900 dark:text-white mb-3 md:mb-4">Desarrollo Interactivo</h3>
+                        <p class="text-sm md:text-base text-slate-600 dark:text-slate-400">Experiencias inmersivas con animaciones fluidas y modelado web. Hacemos que tus usuarios floten.</p>
+                    </article>
+                    
+                    <!-- Card 3 -->
+                    <article class="bg-white/80 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200 dark:border-white/10 rounded-2xl p-6 md:p-8 hover:-translate-y-2 hover:border-brand-blue/30 dark:hover:border-brand-cyan/30 transition-all duration-300 shadow-xl dark:shadow-none group relative overflow-hidden">
+                        <div class="absolute -top-10 -right-10 w-32 h-32 bg-brand-blue/10 dark:bg-brand-cyan/10 blur-3xl rounded-full group-hover:bg-brand-blue/20 dark:group-hover:bg-brand-cyan/20 transition-colors"></div>
+                        <div class="mb-4 md:mb-6">
+                            <lord-icon src="https://cdn.lordicon.com/gqdnbnwt.json" trigger="hover" colors="primary:#00f0ff,secondary:#9d4edd" style="width:70px;height:70px" class="lord-icon-dynamic"></lord-icon>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-heading font-bold text-slate-900 dark:text-white mb-3 md:mb-4">Control de Misión</h3>
+                        <p class="text-sm md:text-base text-slate-600 dark:text-slate-400">Mantenimiento, auditorías de interfaz (UX/UI) y optimización de servidores. Tu satélite en órbita.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROYECTOS -->
+        <section id="proyectos" class="py-20 md:py-24 px-4 bg-slate-100/50 dark:bg-white/[0.02] border-y border-slate-200 dark:border-white/5 relative z-10">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12 md:mb-16">
+                    <h2 class="font-heading text-3xl md:text-5xl font-extrabold mb-4 text-slate-900 dark:text-white">Mis <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-blue to-brand-purple dark:from-brand-cyan dark:to-brand-purple">Proyectos</span></h2>
+                    <p class="text-base md:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Registro visual de misiones y plataformas desplegadas con éxito.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+                    <div class="flex flex-col bg-white dark:bg-slate-900/80 backdrop-blur-md rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-lg group">
+                        <div class="h-48 md:h-64 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=600');"></div>
+                        </div>
+                        <div class="p-6 md:p-8 flex flex-col flex-grow">
+                            <h3 class="text-xl md:text-2xl font-bold text-brand-blue dark:text-brand-cyan mb-2 md:mb-3">Agencia de Marketing</h3>
+                            <p class="text-sm md:text-base text-slate-600 dark:text-slate-400 mb-6 flex-grow">Landing page express diseñada para captar clientes potenciales con integración directa a WhatsApp.</p>
+                            <a href="#" class="inline-block self-start px-5 py-2 md:px-6 md:py-2 rounded-full border-2 border-slate-300 dark:border-slate-700 font-semibold uppercase tracking-wider text-xs hover:border-brand-blue dark:hover:border-brand-cyan hover:text-brand-blue dark:hover:text-brand-cyan transition-colors">Visitar Sitio →</a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col bg-white dark:bg-slate-900/80 backdrop-blur-md rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-lg group">
+                        <div class="h-48 md:h-64 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=600');"></div>
+                        </div>
+                        <div class="p-6 md:p-8 flex flex-col flex-grow">
+                            <h3 class="text-xl md:text-2xl font-bold text-brand-blue dark:text-brand-cyan mb-2 md:mb-3">E-commerce Tech</h3>
+                            <p class="text-sm md:text-base text-slate-600 dark:text-slate-400 mb-6 flex-grow">Tienda online con catálogo interactivo, carrito de compras dinámico y panel de control.</p>
+                            <a href="#" class="inline-block self-start px-5 py-2 md:px-6 md:py-2 rounded-full border-2 border-slate-300 dark:border-slate-700 font-semibold uppercase tracking-wider text-xs hover:border-brand-blue dark:hover:border-brand-cyan hover:text-brand-blue dark:hover:text-brand-cyan transition-colors">Visitar Sitio →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="py-20 md:py-32 px-4 relative z-10">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-12 md:mb-16">
+                    <h2 class="font-heading text-3xl md:text-5xl font-extrabold mb-4 text-slate-900 dark:text-white">Preguntas <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-blue to-brand-purple dark:from-brand-cyan dark:to-brand-purple">Frecuentes</span></h2>
+                    <p class="text-base md:text-lg text-slate-600 dark:text-slate-400">Despejamos tus dudas antes de iniciar la secuencia de despegue.</p>
+                </div>
+                
+                <div class="space-y-3 md:space-y-4">
+                    <div class="faq-item bg-white/80 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden shadow-sm">
+                        <button class="faq-btn w-full px-5 py-4 md:px-6 md:py-5 flex justify-between items-center text-left font-bold text-sm md:text-base text-slate-800 dark:text-slate-200 focus:outline-none">
+                            1. ¿Cuánto tiempo demora la entrega de una Landing Page?
+                            <span class="faq-icon text-brand-blue dark:text-brand-cyan text-xl md:text-2xl transition-transform duration-300">+</span>
+                        </button>
+                        <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-5 md:px-6 text-sm md:text-base text-slate-600 dark:text-slate-400">
+                            <p class="pb-4 md:pb-5">Dependiendo de la complejidad, una Landing Page express suele estar lista entre 5 y 10 días hábiles, siempre que tengamos todos los textos e imágenes necesarios.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item bg-white/80 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden shadow-sm">
+                        <button class="faq-btn w-full px-5 py-4 md:px-6 md:py-5 flex justify-between items-center text-left font-bold text-sm md:text-base text-slate-800 dark:text-slate-200 focus:outline-none">
+                            2. ¿Necesito tener mi propio dominio y hosting?
+                            <span class="faq-icon text-brand-blue dark:text-brand-cyan text-xl md:text-2xl transition-transform duration-300">+</span>
+                        </button>
+                        <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-5 md:px-6 text-sm md:text-base text-slate-600 dark:text-slate-400">
+                            <p class="pb-4 md:pb-5">No es estrictamente necesario para empezar. Te asesoramos y te ayudamos a registrar tu dominio (.com o .com.ar) y a contratar el alojamiento web ideal.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white/80 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden shadow-sm">
+                        <button class="faq-btn w-full px-5 py-4 md:px-6 md:py-5 flex justify-between items-center text-left font-bold text-sm md:text-base text-slate-800 dark:text-slate-200 focus:outline-none">
+                            3. ¿La página se va a ver bien en celulares?
+                            <span class="faq-icon text-brand-blue dark:text-brand-cyan text-xl md:text-2xl transition-transform duration-300">+</span>
+                        </button>
+                        <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-5 md:px-6 text-sm md:text-base text-slate-600 dark:text-slate-400">
+                            <p class="pb-4 md:pb-5">¡Totalmente! Desarrollamos bajo el concepto "Mobile First". Tu sitio estará 100% optimizado para verse a la perfección en celulares, tablets o monitores.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white/80 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden shadow-sm">
+                        <button class="faq-btn w-full px-5 py-4 md:px-6 md:py-5 flex justify-between items-center text-left font-bold text-sm md:text-base text-slate-800 dark:text-slate-200 focus:outline-none">
+                            4. ¿Qué pasa si después quiero modificar información?
+                            <span class="faq-icon text-brand-blue dark:text-brand-cyan text-xl md:text-2xl transition-transform duration-300">+</span>
+                        </button>
+                        <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-5 md:px-6 text-sm md:text-base text-slate-600 dark:text-slate-400">
+                            <p class="pb-4 md:pb-5">Ofrecemos planes de mantenimiento para hacer los cambios por vos, o podemos desarrollar el sitio sobre un sistema autogestionable.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white/80 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden shadow-sm">
+                        <button class="faq-btn w-full px-5 py-4 md:px-6 md:py-5 flex justify-between items-center text-left font-bold text-sm md:text-base text-slate-800 dark:text-slate-200 focus:outline-none">
+                            5. ¿Cuáles son las formas de pago?
+                            <span class="faq-icon text-brand-blue dark:text-brand-cyan text-xl md:text-2xl transition-transform duration-300">+</span>
+                        </button>
+                        <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-5 md:px-6 text-sm md:text-base text-slate-600 dark:text-slate-400">
+                            <p class="pb-4 md:pb-5">Trabajamos con un anticipo del 50% para dar inicio al proyecto, y el 50% restante una vez que la página está terminada. Aceptamos transferencias y billeteras virtuales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTO (Terminal) -->
+        <section id="contacto" class="py-16 md:py-24 px-4 relative z-10">
+            <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <h2 class="font-heading text-3xl md:text-5xl font-extrabold mb-4 md:mb-6 text-slate-900 dark:text-white">Establecer <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-blue to-brand-purple dark:from-brand-cyan dark:to-brand-purple">Conexión</span></h2>
+                    <p class="text-base md:text-lg text-slate-600 dark:text-slate-400 mb-6 md:mb-8">Transmití tus coordenadas y los detalles de tu proyecto a nuestro centro de comando. Responderemos a la brevedad para coordinar la misión.</p>
+                    <div class="space-y-2 md:space-y-4 text-sm md:text-base text-slate-700 dark:text-slate-300">
+                        <p><strong>Base:</strong> Zona Oeste, Buenos Aires</p>
+                        <p><strong>Transmisión:</strong> hola@nuri.com.ar</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white/90 dark:bg-black/60 backdrop-blur-xl border border-slate-300 dark:border-white/10 rounded-2xl p-6 md:p-8 shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-blue to-brand-purple dark:from-brand-cyan dark:to-brand-purple"></div>
+                    
+                    <div class="flex items-center justify-center lg:justify-start gap-2 mb-6 md:mb-8 pb-4 border-b border-slate-200 dark:border-white/10">
+                        <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                        <span class="ml-2 text-[10px] md:text-xs font-bold text-slate-500 dark:text-brand-cyan tracking-widest uppercase">Terminal // Nuri</span>
+                    </div>
+                    
+                    <form id="contactForm" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <input type="text" id="nombre" required placeholder="> Identidad (Nombre)" class="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-transparent dark:border-l-brand-cyan/50 focus:border-brand-blue dark:focus:border-brand-cyan rounded-lg p-3 text-slate-900 dark:text-white font-mono text-sm outline-none transition-colors">
+                            <input type="email" id="email" required placeholder="> Frecuencia (Email)" class="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-transparent dark:border-l-brand-cyan/50 focus:border-brand-blue dark:focus:border-brand-cyan rounded-lg p-3 text-slate-900 dark:text-white font-mono text-sm outline-none transition-colors">
+                        </div>
+                        <input type="tel" placeholder="> Comunicador (Teléfono)" class="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-transparent dark:border-l-brand-cyan/50 focus:border-brand-blue dark:focus:border-brand-cyan rounded-lg p-3 text-slate-900 dark:text-white font-mono text-sm outline-none transition-colors">
+                        <textarea id="mensaje" rows="4" required placeholder="> Parámetros de la misión..." class="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-transparent dark:border-l-brand-cyan/50 focus:border-brand-blue dark:focus:border-brand-cyan rounded-lg p-3 text-slate-900 dark:text-white font-mono text-sm outline-none transition-colors"></textarea>
+                        
+                        <button type="submit" class="w-full py-3 md:py-4 rounded-lg font-bold uppercase tracking-widest transition-all duration-300 bg-brand-blue text-white shadow-[0_0_15px_rgba(37,99,235,0.3)] hover:bg-blue-700 dark:bg-brand-cyan/10 dark:text-brand-cyan dark:border dark:border-brand-cyan dark:shadow-[0_0_15px_rgba(0,240,255,0.2)] dark:hover:bg-brand-cyan/20">
+                            Transmitir Mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#020308] pt-12 md:pt-16 pb-8 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6 md:gap-8 mb-8 md:mb-12 text-center md:text-left">
+            <div>
+                <span class="font-heading font-extrabold text-2xl md:text-3xl text-slate-900 dark:text-white tracking-tighter">Nuri.</span>
+                <p class="text-slate-500 dark:text-slate-400 mt-2 text-xs md:text-sm">Desarrollo web interactivo y escalable.</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 md:gap-6">
+                <a href="#inicio" class="text-xs md:text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 hover:text-brand-blue dark:hover:text-brand-cyan">Base</a>
+                <a href="#misiones" class="text-xs md:text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 hover:text-brand-blue dark:hover:text-brand-cyan">Misiones</a>
+                <a href="#contacto" class="text-xs md:text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 hover:text-brand-blue dark:hover:text-brand-cyan">Transmisión</a>
+            </div>
+        </div>
+        <div class="text-center text-slate-400 dark:text-slate-600 text-[10px] md:text-xs border-t border-slate-200 dark:border-white/5 pt-6 md:pt-8 max-w-6xl mx-auto px-4">
+            <p>&copy; 2026 Nuri Agencia Digital. Sistemas operando nominalmente.</p>
+        </div>
+    </footer>
+
+    <!-- BOTÓN WHATSAPP OFICIAL -->
+    <a href="https://wa.me/5491100000000" target="_blank" class="fixed bottom-6 right-6 md:bottom-8 md:right-8 bg-[#25D366] text-white p-3 md:p-4 rounded-full shadow-[0_4px_20px_rgba(37,211,102,0.4)] hover:scale-110 hover:-translate-y-1 transition-all z-[90] animate-pulse-slow" aria-label="Escribinos por WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.305-.885-.653-1.48-1.459-1.653-1.756-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+    </a>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 transform translate-y-32 opacity-0 bg-slate-900 dark:bg-slate-800 border border-slate-700 dark:border-brand-cyan text-white px-6 py-3 md:py-4 rounded-full shadow-2xl transition-all duration-500 z-[100] flex items-center gap-3">
+        <span class="text-green-400 text-lg">✓</span>
+        <span id="toast-message" class="text-sm md:text-base font-semibold tracking-wide">Transmisión enviada con éxito.</span>
+    </div>
+
+    <!-- LÓGICA JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Función para actualizar colores de Lordicon según el tema
+            function updateLordiconColors(isDark) {
+                const icons = document.querySelectorAll('.lord-icon-dynamic');
+                const primaryColor = isDark ? '#00f0ff' : '#2563eb';
+                icons.forEach(icon => {
+                    icon.setAttribute('colors', `primary:${primaryColor},secondary:#9d4edd`);
+                });
+            }
+
+            // 1. TEMA CLARO/OSCURO
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const htmlElement = document.documentElement;
+            
+            const savedTheme = localStorage.getItem('nuri-theme') || 'dark';
+            if (savedTheme === 'light') {
+                htmlElement.classList.remove('dark');
+                updateLordiconColors(false);
+            } else {
+                htmlElement.classList.add('dark');
+                updateLordiconColors(true);
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                htmlElement.classList.toggle('dark');
+                const isDark = htmlElement.classList.contains('dark');
+                localStorage.setItem('nuri-theme', isDark ? 'dark' : 'light');
+                updateLordiconColors(isDark);
+            });
+
+            // 2. MENÚ MÓVIL
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const nav = document.getElementById('navbar');
+            
+            mobileBtn.addEventListener('click', () => {
+                nav.classList.toggle('hidden');
+                mobileBtn.innerHTML = nav.classList.contains('hidden') ? '☰' : '✕';
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth < 1024) {
+                        nav.classList.add('hidden');
+                        mobileBtn.innerHTML = '☰';
+                    }
+                });
+            });
+
+            // 3. FAQ ACORDEÓN
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const btn = item.querySelector('.faq-btn');
+                const content = item.querySelector('.faq-content');
+                const icon = item.querySelector('.faq-icon');
+
+                btn.addEventListener('click', () => {
+                    // Cerrar otros
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.querySelector('.faq-content').style.maxHeight = null;
+                            otherItem.querySelector('.faq-icon').style.transform = 'rotate(0deg)';
+                        }
+                    });
+
+                    // Abrir actual
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                        icon.style.transform = 'rotate(0deg)';
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                        icon.style.transform = 'rotate(45deg)';
+                    }
+                });
+            });
+
+            // 4. CANVAS ESTRELLAS CON COLOR DINÁMICO
+            const canvas = document.getElementById('stars-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, stars = [];
+
+            function initCanvas() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                stars = Array.from({length: Math.floor((width * height) / 2000)}, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: Math.random() * 1.5,
+                    speed: Math.random() * 0.5 + 0.1,
+                    alpha: Math.random()
+                }));
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                // Chequeamos si está en modo oscuro para el color
+                const isDarkTheme = document.documentElement.classList.contains('dark');
+                ctx.fillStyle = isDarkTheme ? '#ffffff' : '#0f172a'; // Blanco en oscuro, azul/gris súper oscuro en claro
+                
+                stars.forEach(s => {
+                    ctx.globalAlpha = s.alpha;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.size, 0, Math.PI*2);
+                    ctx.fill();
+                    s.y -= s.speed;
+                    if(s.y < 0) s.y = height;
+                });
+                requestAnimationFrame(draw);
+            }
+
+            window.addEventListener('resize', initCanvas);
+            initCanvas();
+            draw();
+
+            // 5. FORMULARIO & TOAST NOTIFICATION
+            const toast = document.getElementById('toast');
+            
+            document.getElementById('contactForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Mostrar el toast
+                toast.classList.remove('translate-y-32', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+                
+                // Ocultar el toast después de 4 segundos
+                setTimeout(() => {
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                    toast.classList.add('translate-y-32', 'opacity-0');
+                }, 4000);
+                
+                e.target.reset();
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuri | Desarrollo Web de Otra Órbita</title>
+    <meta name="description" content="Lanzamos tu marca al espacio digital con sitios web interactivos, rápidos y de alta conversión.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Outfit:wght@300;500;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="space-canvas-container">
+        <canvas id="stars-canvas"></canvas>
+    </div>
+
+    <header class="header" id="header">
+        <div class="nav-container glass-panel">
+            <a href="#" class="logo">
+                <span class="logo-icon">✨</span>
+                <span class="logo-text">Nuri.</span>
+            </a>
+            
+            <nav class="navbar" id="navbar">
+                <ul class="nav-list">
+                    <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                    <li><a href="#misiones" class="nav-link">Servicios</a></li>
+                    <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                    <li><a href="#contacto" class="nav-link glow-text">Lanzamiento</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-controls">
+                <button id="theme-toggle" class="theme-btn" aria-label="Cambiar modo">
+                    <span class="icon-sun">☀️</span>
+                    <span class="icon-moon">🌙</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú">
+                    <span>☰</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="status-badge">
+                        <span class="blinking-dot"></span> Sistemas en línea. Listos para el despegue.
+                    </div>
+                    <h1 class="hero-title">Lanzá tu presencia digital a <span class="gradient-text">otra órbita.</span></h1>
+                    <p class="hero-description">Diseñamos y desarrollamos experiencias web interactivas. Llevamos tu proyecto a la luna con la precisión tecnológica de una misión Artemis.</p>
+                    <div class="hero-buttons">
+                        <a href="#contacto" class="btn btn-primary btn-neon">Iniciar Secuencia</a>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="astronaut-wrapper">
+                        <div class="astronaut-float">
+                            <img src="1.svg" alt="Astronauta Flotando" class="astronaut-img">
+                        </div>
+                        <div class="glow-orb"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="mission-stats">
+            <div class="container stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">99.9%</span>
+                    <span class="stat-label">Uptime Garantizado</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">< 1s</span>
+                    <span class="stat-label">Velocidad Luz (Carga)</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">360°</span>
+                    <span class="stat-label">Diseño Responsivo</span>
+                </div>
+            </div>
+        </div>
+
+        <section id="misiones" class="services section-padding">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2 class="section-title">Nuestras <span class="gradient-text">Misiones</span></h2>
+                    <p class="section-subtitle">Soluciones diseñadas para sobrevivir en el vacío del espacio y destacar entre las estrellas.</p>
+                </div>
+                
+                <div class="space-grid">
+                    <article class="space-card">
+                        <div class="card-glow"></div>
+                        <div class="card-content">
+                            <div class="icon-container">🚀</div>
+                            <h3>Landing Pages Express</h3>
+                            <p>Estructuras aerodinámicas de alta conversión. Ideales para captar leads a la velocidad de la luz.</p>
+                        </div>
+                    </article>
+                    
+                    <article class="space-card center-card">
+                        <div class="card-glow primary"></div>
+                        <div class="card-content">
+                            <div class="icon-container">👨‍🚀</div>
+                            <h3>Desarrollo Interactivo</h3>
+                            <p>Experiencias inmersivas con animaciones fluidas. Hacemos que tus usuarios floten en tu sitio.</p>
+                        </div>
+                    </article>
+                    
+                    <article class="space-card">
+                        <div class="card-glow"></div>
+                        <div class="card-content">
+                            <div class="icon-container">🛰️</div>
+                            <h3>Control de Misión</h3>
+                            <p>Mantenimiento preventivo, auditorías de interfaz (UX/UI) y optimización. Tu satélite siempre en órbita.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyectos" class="section-padding">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2 class="section-title">Mis <span class="gradient-text">Proyectos</span></h2>
+                    <p class="section-subtitle">Registro visual de plataformas desplegadas con éxito.</p>
+                </div>
+                
+                <div class="projects-grid">
+                    <div class="project-card console-panel">
+                        <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=500');"></div>
+                        <div class="project-info">
+                            <h3>Agencia de Marketing</h3>
+                            <p>Landing page express diseñada para captar clientes potenciales con integración a WhatsApp.</p>
+                            <a href="#" target="_blank" class="btn btn-secondary-outline">Visitar Sitio →</a>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card console-panel">
+                        <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=500');"></div>
+                        <div class="project-info">
+                            <h3>E-commerce Tech</h3>
+                            <p>Tienda online con catálogo interactivo y carrito de compras dinámico.</p>
+                            <a href="#" target="_blank" class="btn btn-secondary-outline">Visitar Sitio →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="section-padding">
+            <div class="container faq-container">
+                <div class="section-header text-center">
+                    <h2 class="section-title">Preguntas <span class="gradient-text">Frecuentes</span></h2>
+                    <p class="section-subtitle">Despejamos tus dudas antes de iniciar la secuencia de despegue.</p>
+                </div>
+                
+                <div class="accordion">
+                    <div class="accordion-item console-panel">
+                        <button class="accordion-header">1. ¿Cuánto tiempo demora la entrega de una Landing Page? <span class="faq-icon">+</span></button>
+                        <div class="accordion-content">
+                            <p>Dependiendo de la complejidad, una Landing Page express suele estar lista entre 5 y 10 días hábiles, siempre que tengamos todos los textos e imágenes necesarios.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item console-panel">
+                        <button class="accordion-header">2. ¿Necesito tener mi propio dominio y alojamiento (hosting)? <span class="faq-icon">+</span></button>
+                        <div class="accordion-content">
+                            <p>No es estrictamente necesario para empezar. Te asesoramos y te ayudamos a registrar tu dominio (.com o .com.ar) y a contratar el hosting ideal.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item console-panel">
+                        <button class="accordion-header">3. ¿La página se va a ver bien en celulares? <span class="faq-icon">+</span></button>
+                        <div class="accordion-content">
+                            <p>¡Totalmente! Desarrollamos bajo el concepto "Mobile First". Tu sitio estará 100% optimizado para verse a la perfección en celulares, tablets o monitores.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item console-panel">
+                        <button class="accordion-header">4. ¿Qué pasa si después quiero modificar textos o imágenes? <span class="faq-icon">+</span></button>
+                        <div class="accordion-content">
+                            <p>Ofrecemos planes de mantenimiento para hacer los cambios por vos, o podemos desarrollar el sitio sobre un sistema autogestionable.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item console-panel">
+                        <button class="accordion-header">5. ¿Cuáles son las formas de pago? <span class="faq-icon">+</span></button>
+                        <div class="accordion-content">
+                            <p>Trabajamos con un anticipo del 50% para dar inicio al proyecto, y el 50% restante una vez que la página está terminada. Aceptamos transferencias y billeteras virtuales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="contact section-padding">
+            <div class="container contact-container">
+                <div class="contact-text">
+                    <h2 class="section-title">Establecer <span class="gradient-text">Conexión</span></h2>
+                    <p>Transmití tus coordenadas y los detalles de tu proyecto a nuestro centro de comando. Responderemos a la brevedad.</p>
+                </div>
+                
+                <div class="contact-form-wrapper console-panel">
+                    <div class="console-header">
+                        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                        <span class="console-title">TERMINAL DE COMUNICACIONES // NURI</span>
+                    </div>
+                    <form action="#" method="POST" class="space-form" id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="nombre" required placeholder="> Ingresar Identidad (Nombre)">
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" required placeholder="> Ingresar Frecuencia (Email)">
+                        </div>
+                        <div class="form-group">
+                            <textarea id="mensaje" rows="4" required placeholder="> Describir parámetros de la misión..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-neon w-100">TRANSMITIR MENSAJE</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer border-top-glow">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <span class="logo-text">Nuri.</span>
+                <p>Agencia Digital. Operando desde el planeta Tierra.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#inicio">Base</a>
+                <a href="#misiones">Misiones</a>
+                <a href="#contacto">Transmisión</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Nuri. Sistemas operando nominalmente.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
